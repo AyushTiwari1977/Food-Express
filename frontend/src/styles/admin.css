@@ -1,0 +1,19 @@
+.icon-fix{
+    position:relative;
+    top:-2px;
+}
+
+#page-content-wrapper.with-sidebar{
+    margin-left: 250px;
+    transition: all 0.1s ease;
+    
+}
+
+#page-content-wrapper.full-width{
+    margin-left: 0px;
+    
+}
+
+
+
+

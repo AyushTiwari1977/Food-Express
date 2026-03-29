@@ -1,0 +1,507 @@
+/* Hero Section */
+.modern-hero {
+  background: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  padding: 40px 20px;
+}
+
+.hero-inner {
+  max-width: 1200px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+}
+
+.hero-text h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #333;
+  line-height: 1.2;
+}
+
+.hero-text h1 span {
+  color: #ff4d4d;
+  position: relative;
+  z-index: 999;
+}
+
+.hero-text p {
+  margin: 20px auto;
+  max-width: 600px;
+  font-size: 1.1rem;
+  color: #666;
+}
+
+.hero-actions {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.btn-primary {
+  background: #ff4d4d;
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background: #e63e3e;
+}
+
+.btn-outline {
+  border: 2px solid #ff4d4d;
+  color: #ff4d4d;
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Floating food images */
+.float-img {
+  position: absolute;
+  width: 160px;
+  animation: float 6s ease-in-out infinite;
+}
+
+.burger {
+  left: -40px;
+  top: 45%;
+}
+
+.pizza {
+  right: -40px;
+  top: 55%;
+}
+
+.momo {
+  right: 80px;
+  top: 15%;
+  z-index:1
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0); }
+}
+
+/* SVG line */
+.hero-lines {
+  position: absolute;
+  bottom: 10%;
+  left: 0;
+  width: 100%;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+  .hero-text h1 {
+    font-size: 2.2rem;
+  }
+
+  .float-img {
+    width: 110px;
+  }
+
+  .burger {
+    left: -20px;
+    top: 60%;
+  }
+
+  .pizza {
+    right: -20px;
+    top: 65%;
+  }
+
+  .momo {
+    display: none;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+}
+
+/* Random Food Section */
+.random-food-section {
+  background: linear-gradient(to bottom, #fff, #fff6f6);
+}
+
+/* Section title */
+.section-title {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* Card */
+.food-card {
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: all 0.35s ease;
+}
+
+.food-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(255, 77, 77, 0.25);
+}
+
+/* Image */
+.food-img-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.food-img-wrapper img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.food-card:hover img {
+  transform: scale(1.12);
+}
+
+/* Badge */
+.chef-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: linear-gradient(45deg, #ff4d4d, #ff784d);
+  color: #fff;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 20px;
+  z-index: 1;
+}
+
+/* Body */
+.food-body {
+  padding: 15px;
+  text-align: center;
+}
+
+.food-body h5 {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+/* Price */
+.price-row {
+  margin-bottom: 12px;
+}
+
+.price {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ff4d4d;
+}
+
+/* Button */
+.order-btn {
+  background: linear-gradient(45deg, #ff4d4d, #ff784d);
+  color: #fff;
+  border: none;
+  padding: 10px;
+  font-weight: 600;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+}
+
+.order-btn:hover {
+  background: linear-gradient(45deg, #ff784d, #ff4d4d);
+  box-shadow: 0 8px 20px rgba(255, 77, 77, 0.5);
+}
+
+/* Pincode / Check Delivery */
+.pincode-section {
+  padding: 90px 0;
+  background: linear-gradient(135deg, #fff8f2, #ffffff);
+}
+
+.pincode-card {
+  display: flex;
+  gap: 40px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 50px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.1);
+  align-items: center;
+}
+
+.pincode-content {
+  flex: 1;
+}
+
+.pincode-content h2 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #ff5722;
+  margin-bottom: 15px;
+}
+
+.pincode-content p {
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.pincode-box {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 50px;
+  padding: 10px 15px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+  max-width: 100%;
+}
+
+.pin-icon {
+  color: #ff5722;
+  font-size: 22px;
+  margin-right: 12px;
+}
+
+.pincode-box input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 16px;
+}
+
+.pincode-box button {
+  background: linear-gradient(135deg, #ff5722, #ff784e);
+  border: none;
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.pincode-box button:hover {
+  transform: scale(1.05);
+}
+
+.status {
+  margin-top: 20px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status.success {
+  color: #2e7d32;
+}
+
+.status.fail {
+  color: #d32f2f;
+}
+
+.pincode-image img {
+  max-width: 380px;
+}
+
+/* Blog Section */
+.blog-recipe-section {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #fffaf6, #fff3ea);
+}
+
+.section-header h2 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #ff5722;
+}
+
+.section-header p {
+  color: #666;
+  font-size: 1rem;
+  margin-top: 8px;
+}
+
+.blog-card {
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.blog-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.15);
+}
+
+.img-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.img-wrapper img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.blog-card:hover img {
+  transform: scale(1.1);
+}
+
+.badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #fff;
+}
+
+.badge.recipe {
+  background: linear-gradient(135deg, #ff9800, #ff5722);
+}
+
+.badge.blog {
+  background: linear-gradient(135deg, #4caf50, #2e7d32);
+}
+
+.content {
+  padding: 18px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.content h5 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.content p {
+  font-size: 0.9rem;
+  color: #666;
+  flex-grow: 1;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #777;
+  margin-bottom: 12px;
+}
+
+.meta svg {
+  margin-right: 5px;
+  color: #ff5722;
+}
+
+.read-btn {
+  background: transparent;
+  border: none;
+  color: #ff5722;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.read-btn:hover {
+  color: #e64a19;
+  transform: translateX(6px);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 992px) {
+  .hero-section {
+    height: 80vh;
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .pincode-card {
+    flex-direction: column;
+    padding: 25px;
+    gap: 20px;
+  }
+
+  .pincode-content h2 {
+    font-size: 2rem;
+  }
+
+  .pincode-image img {
+    max-width: 100%;
+  }
+
+  .food-card img {
+    height: 160px;
+  }
+
+  .img-wrapper img {
+    height: 160px;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-section {
+    height: 70vh;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .hero-buttons .btn {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+  }
+
+  .pincode-card {
+    padding: 20px;
+  }
+
+  .pincode-box {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pincode-box button {
+    width: 100%;
+  }
+}

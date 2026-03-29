@@ -1,0 +1,357 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap');
+
+:root{
+  --orders-primary:#ff512f;
+  --orders-secondary:#dd2476;
+  --orders-dark:#1f2937;
+  --orders-medium:#6b7280;
+  --orders-light:#f8f9fa;
+  --orders-white:#ffffff;
+  --orders-border:#e5e7eb;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+.my-orders-page{
+  min-height:100vh;
+  position:relative;
+  overflow:hidden;
+  padding:0 12px 30px;
+  background:
+  radial-gradient(circle at top left, rgba(255,81,47,0.15), transparent 30%),
+  radial-gradient(circle at bottom right, rgba(221,36,118,0.15), transparent 35%),
+  linear-gradient(135deg,#fff8f6,#fff,#fff6fb);
+}
+
+.orders-bg-shape{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(10px);
+  animation:ordersFloat 8s ease-in-out infinite;
+  z-index:0;
+  pointer-events:none;
+}
+
+.orders-shape-1{
+  width:240px;
+  height:240px;
+  top:80px;
+  left:-90px;
+  background:rgba(255,81,47,0.12);
+}
+
+.orders-shape-2{
+  width:280px;
+  height:280px;
+  right:-110px;
+  bottom:40px;
+  background:rgba(221,36,118,0.12);
+  animation-delay:1.5s;
+}
+
+@keyframes ordersFloat{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-18px);}
+}
+
+.my-orders-container{
+  max-width:1180px;
+  margin:80px auto 40px auto;
+  padding:32px 24px;
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-radius:24px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+  position:relative;
+  z-index:1;
+}
+
+.orders-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:56px;
+  letter-spacing:3px;
+  text-align:center;
+  margin-bottom:32px;
+  background:linear-gradient(45deg,#ff512f,#dd2476);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  position:relative;
+}
+
+.orders-title::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:-8px;
+  width:110px;
+  height:4px;
+  transform:translateX(-50%);
+  border-radius:999px;
+  background:linear-gradient(45deg,#ff512f,#dd2476);
+}
+
+.orders-loading{
+  text-align:center;
+  font-family:'Poppins',sans-serif;
+  margin-top:80px;
+  font-size:18px;
+}
+
+.empty-orders-card{
+  background:#fff;
+  border:1px solid var(--orders-border);
+  border-radius:24px;
+  padding:40px 20px;
+  text-align:center;
+  box-shadow:0 10px 22px rgba(0,0,0,0.08);
+}
+
+.empty-orders-icon{
+  font-size:48px;
+  color:var(--orders-primary);
+  margin-bottom:14px;
+}
+
+.empty-orders-card h3{
+  font-family:'Poppins',sans-serif;
+  margin-bottom:10px;
+  color:var(--orders-dark);
+}
+
+.empty-orders-card p{
+  font-family:'Poppins',sans-serif;
+  color:var(--orders-medium);
+  margin-bottom:18px;
+}
+
+.empty-orders-card button{
+  border:none;
+  padding:12px 22px;
+  border-radius:999px;
+  background:linear-gradient(45deg,#ff512f,#dd2476);
+  color:white;
+  cursor:pointer;
+  font-family:'Poppins',sans-serif;
+  font-weight:600;
+}
+
+.orders-list{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.order-card{
+  background:#fff;
+  border:1px solid var(--orders-border);
+  border-radius:22px;
+  padding:22px;
+  box-shadow:0 8px 18px rgba(0,0,0,0.06);
+  transition:0.3s ease;
+}
+
+.order-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 14px 28px rgba(0,0,0,0.1);
+}
+
+.order-card-top{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-bottom:18px;
+}
+
+.order-label{
+  font-size:12px;
+  color:var(--orders-medium);
+  margin-bottom:8px;
+  font-family:'Poppins',sans-serif;
+  text-transform:uppercase;
+}
+
+.order-card-top h3,
+.order-card-top h4{
+  font-family:'Poppins',sans-serif;
+  color:var(--orders-dark);
+}
+
+.status-badge{
+  display:inline-block;
+  padding:7px 12px;
+  border-radius:999px;
+  font-family:'Poppins',sans-serif;
+  font-size:13px;
+  font-weight:600;
+}
+
+.status-badge.placed{
+  background:#fff3cd;
+  color:#856404;
+}
+
+.status-badge.preparing{
+  background:#dbeafe;
+  color:#1d4ed8;
+}
+
+.status-badge.out-for-delivery{
+  background:#fee2e2;
+  color:#b91c1c;
+}
+
+.status-badge.delivered{
+  background:#dcfce7;
+  color:#15803d;
+}
+
+.order-items-preview{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.preview-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:#fafafa;
+  padding:10px 12px;
+  border-radius:14px;
+}
+
+.preview-item img{
+  width:70px;
+  height:56px;
+  object-fit:cover;
+  border-radius:10px;
+  flex-shrink:0;
+}
+
+.preview-item h5{
+  font-family:'Poppins',sans-serif;
+  margin-bottom:4px;
+  color:var(--orders-dark);
+  font-size:15px;
+}
+
+.preview-item p{
+  font-family:'Poppins',sans-serif;
+  color:var(--orders-medium);
+  font-size:13px;
+}
+
+.more-items-text{
+  font-family:'Poppins',sans-serif;
+  font-size:13px;
+  color:var(--orders-medium);
+  margin-left:2px;
+}
+
+.order-card-bottom{
+  display:flex;
+  justify-content:flex-end;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.track-order-btn,
+.reorder-btn{
+  border:none;
+  padding:11px 18px;
+  border-radius:999px;
+  cursor:pointer;
+  font-family:'Poppins',sans-serif;
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  transition:0.3s ease;
+}
+
+.track-order-btn{
+  background:linear-gradient(45deg,#ff512f,#dd2476);
+  color:white;
+}
+
+.reorder-btn{
+  background:#fff;
+  border:1px solid #ffd2c8;
+  color:var(--orders-primary);
+}
+
+.track-order-btn:hover,
+.reorder-btn:hover{
+  transform:translateY(-2px) scale(1.02);
+}
+
+.capitalize{
+  text-transform:capitalize;
+}
+
+@media (max-width: 992px){
+  .order-card-top{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media (max-width: 768px){
+  .my-orders-container{
+    margin:24px auto 20px auto;
+    padding:20px 14px;
+    border-radius:18px;
+  }
+
+  .orders-title{
+    font-size:40px;
+    letter-spacing:2px;
+  }
+
+  .order-card{
+    padding:16px;
+  }
+
+  .order-card-top{
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+}
+
+@media (max-width: 480px){
+  .orders-title{
+    font-size:32px;
+    letter-spacing:1px;
+  }
+
+  .order-card-top{
+    grid-template-columns:1fr;
+  }
+
+  .preview-item img{
+    width:62px;
+    height:50px;
+  }
+
+  .preview-item h5{
+    font-size:14px;
+  }
+
+  .preview-item p,
+  .more-items-text{
+    font-size:12px;
+  }
+
+  .order-card-bottom{
+    flex-direction:column;
+  }
+
+  .track-order-btn,
+  .reorder-btn{
+    width:100%;
+    justify-content:center;
+  }
+}
